@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriLearn Hub India - Digital Kisan Knowledge Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2d5016;
+            --secondary-green: #4a7c2c;
+            --light-green: #7cb342;
+            --accent-green: #9ccc65;
+            --pale-green: #e8f5e9;
+            --white: #ffffff;
+            --dark-text: #1b1b1b;
+            --light-text: #555555;
+            --orange-accent: #ff9800; /* Added an accent for visibility */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: var(--white);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--secondary-green) 100%);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--accent-green);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary-green) 0%, var(--light-green) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-green);
+            color: var(--primary-green);
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            background-color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        section > p {
+            text-align: center;
+            color: var(--light-text);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--pale-green);
+            border-left: 5px solid var(--light-green);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(45, 80, 22, 0.15);
+            border-left-color: var(--accent-green);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--light-text);
+            margin-bottom: 1rem;
+        }
+
+        .card-button {
+            display: inline-block;
+            background-color: var(--light-green);
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .card-button:hover {
+            background-color: var(--secondary-green);
+            transform: scale(1.05);
+        }
+        
+        .card-button:disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+
+        /* Tutorial Section */
+        .tutorial-item {
+            background: var(--white);
+            border: 2px solid var(--pale-green);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .tutorial-item:hover {
+            border-color: var(--light-green);
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.1);
+        }
+
+        .tutorial-icon {
+            font-size: 2rem;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .tutorial-content h3 {
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .tutorial-content p {
+            color: var(--light-text);
+            margin-bottom: 0.8rem;
+        }
+
+        .tutorial-link {
+            display: inline-block;
+            color: var(--light-green);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .tutorial-link:hover {
+            color: var(--secondary-green);
+            text-decoration: underline;
+        }
+
+        /* Language Selection */
+        .language-selector {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .lang-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--light-green);
+            background: var(--white);
+            color: var(--primary-green);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--light-green);
+            color: var(--white);
+        }
+
+        .lang-btn:hover {
+            background: var(--light-green);
+            color: var(--white);
+        }
+
+        /* Regional Content */
+        .regional-content {
+            background: var(--pale-green);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .regional-content h3 {
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .regional-content p {
+            color: var(--dark-text);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--light-green) 0%, var(--accent-green) 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(45, 80, 22, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--accent-green);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-green);
+        }
+        
+        .footer-section p {
+            opacity: 0.9;
+            line-height: 1.7;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 2rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .close-btn {
+            color: var(--light-text);
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--primary-green);
+        }
+
+        .modal-content h2 {
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-content p {
+            margin-bottom: 1rem;
+            color: var(--light-text);
+        }
+
+        .modal-content ul {
+            list-style-position: inside;
+            margin-left: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-content li {
+            margin-bottom: 0.75rem;
+            color: var(--dark-text);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 60px; /* Adjust based on header height */
+                left: 0;
+                right: 0;
+                background: var(--primary-green);
+                padding: 1rem;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav.active ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .tutorial-item {
+                flex-direction: column;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .header-container {
+                padding: 0 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">🌾</span>
+                <span>AgriLearn India</span>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <nav id="navbar">
+                <ul>
+                    <li><a onclick="scrollToSection('home')">Home</a></li>
+                    <li><a onclick="scrollToSection('tutorials')">Tutorials</a></li>
+                    <li><a onclick="scrollToSection('regional')">Regional Content</a></li>
+                    <li><a onclick="scrollToSection('learning')">Continuous Learning</a></li>
+                    <li><a onclick="scrollToSection('contact')">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Digital Kisan Knowledge Hub</h1>
+            <p>Enhance your agricultural knowledge and skills with expert tutorials, regional content, and resources for Indian farmers</p>
+            <button class="cta-button" onclick="scrollToSection('tutorials')">Start Learning Now</button>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section>
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Expert Tutorials</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Indian Languages</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Free Access</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expert Tutorials Section -->
+    <section id="tutorials">
+        <div class="container">
+            <h2>Expert Tutorials</h2>
+            <p>Learn from industry experts through comprehensive video tutorials, podcasts, and articles from Indian institutions</p>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🎥</div>
+                    <h3>Video Tutorials</h3>
+                    <p>High-quality video content from DD Kisan and ICAR covering modern farming techniques, crop management, and sustainable practices.</p>
+                    <button class="card-button" onclick="openModal('videoModal')">Watch Videos</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🎙️</div>
+                    <h3>Podcasts & Audio</h3>
+                    <p>Listen to expert discussions on agricultural innovations and market trends from Vikaspedia and All India Radio's farm programs.</p>
+                    <button class="card-button" onclick="openModal('podcastModal')">Listen Now</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <h3>Articles & Guides</h3>
+                    <p>In-depth articles from ICAR and Vikaspedia on soil health, pest management, irrigation, and crop rotation strategies.</p>
+                    <button class="card-button" onclick="openModal('articlesModal')">Read Articles</button>
+                </div>
+            </div>
+
+            <!-- Tutorial Items -->
+            <div style="margin-top: 3rem;">
+                <h3 style="color: var(--primary-green); margin-bottom: 1.5rem;">Featured Tutorials (Indian Context)</h3>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">🌱</div>
+                    <div class="tutorial-content">
+                        <h3>Organic Farming (Jaivik Kheti)</h3>
+                        <p>Learn the fundamentals of organic farming including soil preparation, natural pest control, and composting techniques from Jaivik Kheti portal.</p>
+                        <a href="https://vikaspedia.in/agriculture/organic-farming" target="_blank" class="tutorial-link">Learn More →</a>
+                    </div>
+                </div>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">💧</div>
+                    <div class="tutorial-content">
+                        <h3>Efficient Irrigation (PMKSY)</h3>
+                        <p>Discover modern irrigation techniques including drip and sprinkler systems under Pradhan Mantri Krishi Sinchayee Yojana (PMKSY).</p>
+                        <a href="https://pmksy.gov.in/" target="_blank" class="tutorial-link">Learn More →</a>
+                    </div>
+                </div>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">🐛</div>
+                    <div class="tutorial-content">
+                        <h3>Integrated Pest Management (NCIPM)</h3>
+                        <p>Master sustainable pest control methods from the National Research Centre for Integrated Pest Management (NCIPM).</p>
+                        <a href="https://vikaspedia.in/agriculture/crop-production/integrated-pest-management-ipm" target="_blank" class="tutorial-link">Learn More →</a>
+                    </div>
+                </div>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">🌾</div>
+                    <div class="tutorial-content">
+                        <h3>Crop Rotation Strategies</h3>
+                        <p>Understand the benefits of crop rotation for soil health, disease prevention, and sustainable yield improvement from Vikaspedia.</p>
+                        <a href="https://vikaspedia.in/agriculture/crop-production/crop-rotation" target="_blank" class="tutorial-link">Learn More →</a>
+                    </div>
+                </div>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">🧪</div>
+                    <div class="tutorial-content">
+                        <h3>Soil Health Card Scheme</h3>
+                        <p>Learn how to use the Soil Health Card, interpret results, and apply findings for optimal nutrient management and crop productivity.</p>
+                        <a href="https://soilhealth.dac.gov.in/" target="_blank" class="tutorial-link">Learn More →</a>
+                    </div>
+                </div>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">🚜</div>
+                    <div class="tutorial-content">
+                        <h3>Modern Farm Machinery</h3>
+                        <p>Explore precision agriculture, farm machinery, and data analytics for improved farm management and decision-making.</p>
+                        <a href="https://vikaspedia.in/agriculture/agri-inputs/farm-machinery" target="_blank" class="tutorial-link">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Regional Language Content Section -->
+    <section id="regional">
+        <div class="container">
+            <h2>Regional Language Content (Vikaspedia)</h2>
+            <p>Access educational content in your preferred regional language for better understanding and application</p>
+
+            <div class="language-selector">
+                <button class="lang-btn active" onclick="selectLanguage('english', this)">English</button>
+                <button class="lang-btn" onclick="selectLanguage('hindi', this)">हिंदी (Hindi)</button>
+                <button class="lang-btn" onclick="selectLanguage('marathi', this)">मराठी (Marathi)</button>
+            </div>
+
+            <div id="english-content" class="regional-content">
+                <h3>🌍 English Content</h3>
+                <p><strong>Sustainable Farming Practices:</strong> Learn about sustainable agriculture methods that increase productivity while protecting the environment. Our comprehensive guides cover crop diversification, water management, and soil conservation techniques.</p>
+                <p><strong>Market Access & Pricing:</strong> Understand market dynamics, pricing strategies, and direct-to-consumer sales channels to maximize your farm's profitability.</p>
+                <button class="card-button" onclick="window.open('https://vikaspedia.in/agriculture', '_blank')">Explore Vikaspedia (Agri)</button>
+            </div>
+
+            <div id="hindi-content" class="regional-content" style="display:none;">
+                <h3>🇮🇳 हिंदी सामग्री</h3>
+                <p><strong>टिकाऊ खेती के तरीके:</strong> पर्यावरण की रक्षा करते हुए उत्पादकता बढ़ाने वाली टिकाऊ कृषि पद्धतियों के बारे में जानें। हमारे व्यापक गाइड में फसल विविधता, जल प्रबंधन और मिट्टी संरक्षण तकनीकें शामिल हैं।</p>
+                <p><strong>बाजार पहुंच और मूल्य निर्धारण:</strong> बाजार की गतिविधियों, मूल्य निर्धारण रणनीतियों और सीधे उपभोक्ता बिक्री चैनलों को समझें।</p>
+                <button class="card-button" onclick="window.open('https://hi.vikaspedia.in/agriculture', '_blank')">विकासपीडिया (कृषि) देखें</button>
+            </div>
+
+            <div id="tamil-content" class="regional-content" style="display:none;">
+                <h3>🇮🇳 தமிழ் உள்ளடக்கம்</h3>
+                <p><strong>நிலையான விவசாய முறைகள்:</strong> சுற்றுச்சூழலைப் பாதுகாக்கும் போது உற்பத்தியை அதிகரிக்கும் நிலையான விவசாய முறைகள் பற்றி அறிக. எங்கள் விரிவான வழிகாட்டிகளில் பயிர் பன்முகத்தன்மை, நீர் மேலாண்மை மற்றும் மண் பாதுகாப்பு நுட்பங்கள் உள்ளன.</p>
+                <p><strong>சந்தை அணுகல் மற்றும் விலை நির்ধारணை:</strong> சந்தை இயக்கவியல், விலை நির்ধारணை உத்திகள் மற்றும் நேரடி-நுகர்வோர் விற்பனை சேனல்களைப் புரிந்து கொள்ளுங்கள்.</p>
+                <button class="card-button" onclick="window.open('https://ta.vikaspedia.in/agriculture', '_blank')">விகாஸ்பீடியா (வேளாண்மை)</button>
+            </div>
+
+            <div id="telugu-content" class="regional-content" style="display:none;">
+                <h3>🇮🇳 తెలుగు కంటెంట్</h3>
+                <p><strong>సుస్థిర వ్యవసాయ పద్ధతులు:</strong> పরిసరాలను రక్షించేటప్పుడు ఉత్పాదకతను పెంచే సుస్థిర వ్యవసాయ పద్ధతుల గురించి తెలుసుకోండి. మా సమగ్ర గైడ్‌లలో పంట వైవిధ్యం, నీటి నిర్వహణ మరియు నేల సంరక్షణ పద్ధతులు ఉన్నాయి.</p>
+                <p><strong>మార్కెట్ యాక్సెస్ మరియు ధర నిర్ణయం:</strong> మార్కెట్ డైనమిక్‌లు, ధర నిర్ణయ వ్యూహాలు మరియు నేరుగా-నిర్వాహక విక్రయ చానెల్‌లను అర్థం చేసుకోండి.</p>
+                <button class="card-button" onclick="window.open('https://te.vikaspedia.in/agriculture', '_blank')">వికాస్‌పీడియా (వ్యవసాయం)</button>
+            </div>
+
+            <div id="kannada-content" class="regional-content" style="display:none;">
+                <h3>🇮🇳 ಕನ್ನಡ ವಿಷಯವಸ್ತು</h3>
+                <p><strong>ಸುಸ್ಥಿರ ಕೃಷಿ ಅಭ್ಯಾಸಗಳು:</strong> ಪರಿಸರವನ್ನು ರಕ್ಷಿಸುವಾಗ ಉತ್ಪಾದನೆಯನ್ನು ಹೆಚ್ಚಿಸುವ ಸುಸ್ಥಿರ ಕೃಷಿ ವಿಧಾನಗಳ ಬಗ್ಗೆ ತಿಳಿಯಿರಿ. ನಮ್ಮ ವ್ಯಾಪಕ ಮಾರ್ಗದರ್ಶಿಗಳು ಫಸಲು ವೈವಿಧ್ಯತೆ, ನೀರಿನ ನಿರ್ವಹಣೆ ಮತ್ತು ಮಣ್ಣಿನ ಸಂರಕ್ಷಣ ತಂತ್ರಗಳನ್ನು ಒಳಗೊಂಡಿವೆ.</p>
+                <p><strong>ಮಾರುಕಟ್ಟೆ ಪ್ರವೇಶ ಮತ್ತು ಬೆಲೆ ನಿರ್ಧಾರಣೆ:</strong> ಮಾರುಕಟ್ಟೆ ಚಲನಶೀಲತೆ, ಬೆಲೆ ನಿರ್ಧಾರಣ ತಂತ್ರಗಳು மற்றும் ನೇರ-ಗ್ರಾಹಕ ಮಾರಾಟ ಚಾನೆಲ್‌ಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ.</p>
+                <button class="card-button" onclick="window.open('https://kn.vikaspedia.in/agriculture', '_blank')">ವಿಕಾಸ್‌ಪೀಡಿಯಾ (ಕೃಷಿ)</button>
+            </div>
+
+            <div id="marathi-content" class="regional-content" style="display:none;">
+                <h3>🇮🇳 मराठी सामग्री</h3>
+                <p><strong>टिकाऊ शेती पद्धती:</strong> पर्यावरणाचे संरक्षण करताना उत्पादकता वाढवणाऱ्या टिकाऊ शेती पद्धतींबद्दल जाणून घ्या. आमच्या व्यापक मार्गदर्शकांमध्ये पिक विविधता, जल व्यवस्थापन आणि मातीचे संरक्षण तंत्र समाविष्ट आहेत.</p>
+                <p><strong>बाजार प्रवेश आणि किंमत निर्धारण:</strong> बाजार गतिशीलता, किंमत निर्धारण रणनीती आणि थेट-ग्राहक विक्रय चॅनेल समजून घ्या.</p>
+                <button class="card-button" onclick="window.open('https://mr.vikaspedia.in/agriculture', '_blank')">विकासपीडिया (शेती)</button>
+            </div>
+
+            <div id="bengali-content" class="regional-content" style="display:none;">
+                <h3>🇮🇳 বাংলা বিষয়বস্তু</h3>
+                <p><strong>টেকসই কৃষি অনুশীলন:</strong> পরিবেশ রক্ষা করার সময় উৎপাদনশীলতা বৃদ্ধি করে এমন টেকসই কৃষি পদ্ধতি সম্পর্কে জানুন। আমাদের ব্যাপক গাইডগুলিতে ফসলের বৈচিত্র্য, জল ব্যবস্থাপনা এবং মাটি সংরক্ষণ কৌশল রয়েছে।</p>
+                <p><strong>বাজার অ্যাক্সেস এবং মূল্য নির্ধারণ:</strong> বাজার গতিশীলতা, মূল্য নির্ধারণ কৌশল এবং সরাসরি-ভোক্তা বিক্রয় চ্যানেল বুঝুন।</p>
+                <button class="card-button" onclick="window.open('https://bn.vikaspedia.in/agriculture', '_blank')">বিকাশপিডিয়া (কৃষি)</button>
+            </div>
+
+            <div id="punjabi-content" class="regional-content" style="display:none;">
+                <h3>🇮🇳 ਪੰਜਾਬੀ ਸਮੱਗਰੀ</h3>
+                <p><strong>ਟਿਕਾਊ ਖੇਤੀ ਦੀਆਂ ਪ੍ਰਥਾਵਾਂ:</strong> ਵਾਤਾਵਰਣ ਦੀ ਰਖਿਆ ਕਰਦੇ ਹੋਏ ਉਤਪਾਦਕਤਾ ਵਧਾਉਣ ਵਾਲੀਆਂ ਟਿਕਾਊ ਖੇਤੀ ਦੀਆਂ ਪ੍ਰਥਾਵਾਂ ਬਾਰੇ ਜਾਣੋ। ਸਾਡੀਆਂ ਵਿਸਤ੍ਰਿਤ ਗਾਈਡਾਂ ਵਿੱਚ ਫਸਲ ਦੀ ਵਿਭਿੰਨਤਾ, ਪਾਣੀ ਦਾ ਪ੍ਰਬੰਧ ਅਤੇ ਮਿੱਟੀ ਦੀ ਸੁਰੱਖਿਆ ਦੀਆਂ ਤਕਨੀਕਾਂ ਸ਼ਾਮਲ ਹਨ।</p>
+                <p><strong>ਮਾਰਕੀਟ ਪਹੁੰਚ ਅਤੇ ਕੀਮਤ ਨਿਰਧਾਰਣ:</strong> ਮਾਰਕੀਟ ਦੀ ਗਤੀਸ਼ੀਲਤਾ, ਕੀਮਤ ਨਿਰਧਾਰਣ ਦੀਆਂ ਰਣਨੀਤੀਆਂ ਅਤੇ ਸਿੱਧੇ-ਖਪਤਕਾਰ ਵਿਕਰੀ ਚੈਨਲਾਂ ਨੂੰ ਸਮਝੋ।</p>
+                <button class="card-button" onclick="window.open('https://pa.vikaspedia.in/agriculture', '_blank')">ਵਿਕਾਸਪੀਡੀਆ (ਖੇਤੀਬਾੜੀ)</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Continuous Learning Section -->
+    <section id="learning">
+        <div class="container">
+            <h2>Continuous Learning</h2>
+            <p>Stay updated with the latest agricultural practices and technologies to improve your farming techniques</p>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">📰</div>
+                    <h3>Latest News & Updates</h3>
+                    <p>Get real-time updates on agricultural policies, market trends, and innovations from the Press Information Bureau (PIB) India.</p>
+                    <button class="card-button" onclick="window.open('https://www.pib.gov.in/allrelease.aspx?ModuleId=3', '_blank')">Read News (PIB)</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🎓</div>
+                    <h3>Certification Programs</h3>
+                    <p>Enroll in programs from MANAGE and ICAR to validate your agricultural knowledge and enhance your professional credentials.</p>
+                    <button class="card-button" onclick="openModal('certModal')">View Programs</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3>Community Forum</h3>
+                    <p>Connect with farmers and experts on the TNAU Agritech portal, share experiences, and ask questions.</p>
+                    <button class="card-button" onclick="window.open('https://vikaspedia.in/ask-an-expert', '_blank')">Ask an Expert (Vikaspedia)</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Market Data (Agmarknet)</h3>
+                    <p>Access comprehensive agricultural commodity prices, market analysis, and trends from Agmarknet and e-NAM.</p>
+                    <button class="card-button" onclick="openModal('analyticsModal')">View Market Data</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🌐</div>
+                    <h3>Webinars & Workshops</h3>
+                    <p>Participate in live webinars from your local Krishi Vigyan Kendras (KVKs) and other ICAR institutions.</p>
+                    <button class="card-button" onclick="openModal('webinarModal')">Find Workshops</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <h3>Govt. Mobile Apps</h3>
+                    <p>Download official apps like Kisan Suvidha, Pusa Krishi, and Meghdoot for on-the-go updates and expert advice.</p>
+                    <button class="card-button" onclick="openModal('appModal')">Download Apps</button>
+                </div>
+            </div>
+
+            <!-- Learning Paths -->
+            <div style="margin-top: 3rem;">
+                <h3 style="color: var(--primary-green); margin-bottom: 1.5rem;">Recommended Learning Paths</h3>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">🚀</div>
+                    <div class="tutorial-content">
+                        <h3>Beginner Farmer Path</h3>
+                        <p>Perfect for new farmers: Start with basics of soil, seed selection, and crop practices from Vikaspedia.</p>
+                        <a href="https://vikaspedia.in/agriculture/crop-production/package-of-practices" target="_blank" class="tutorial-link">Start Learning →</a>
+                    </div>
+                </div>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">⭐</div>
+                    <div class="tutorial-content">
+                        <h3>Advanced Techniques Path</h3>
+                        <p>For experienced farmers: Master precision agriculture, advanced pest management (NCIPM), and yield optimization.</p>
+                        <a href="https://vikaspedia.in/agriculture/crop-production/integrated-pest-management-ipm" target="_blank" class="tutorial-link">Start Learning →</a>
+                    </div>
+                </div>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">🌱</div>
+                    <div class="tutorial-content">
+                        <h3>Organic Farming Path</h3>
+                        <p>Transition to organic farming: Learn certification (PGS-India), natural fertilizers, and methods from Jaivik Kheti.</p>
+                        <a href="https://vikaspedia.in/agriculture/organic-farming" target="_blank" class="tutorial-link">Start Learning →</a>
+                    </div>
+                </div>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">🌱</div>
+                    <div class="tutorial-content">
+                        <h3>Organic Farming Path</h3>
+                        <p>Transition to organic farming: Learn certification (PGS-India), natural fertilizers, and methods from Jaivik Kheti.</p>
+                        <a href="https://jaivikkheti.in/" target="_blank" class="tutorial-link">Start Learning →</a>
+                    </div>
+                </div>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">💡</div>
+                    <div class="tutorial-content">
+                        <h3>Technology & Innovation Path</h3>
+                        <p>Embrace modern farming: Explore farm machinery, soil health cards, and smart farming solutions.</p>
+                        <a href="https://soilhealth.dac.gov.in/" target="_blank" class="tutorial-link">Start Learning →</a>
+                    </div>
+                </div>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">💰</div>
+                    <div class="tutorial-content">
+                        <h3>Farm Business Path (e-NAM)</h3>
+                        <p>Develop business skills: Learn about farm management, financial planning, marketing, and selling on e-NAM.</p>
+                        <a href="https://enam.gov.in/web/" target="_blank" class="tutorial-link">Start Learning →</a>
+                    </div>
+                </div>
+
+                <div class="tutorial-item">
+                    <div class="tutorial-icon">🌍</div>
+                    <div class="tutorial-content">
+                        <h3>Water Conservation Path (PMKSY)</h3>
+                        <p>Focus on long-term sustainability: Implement 'Per Drop More Crop', micro-irrigation, and water harvesting.</p>
+                        <a href="https://pmksy.gov.in/" target="_blank" class="tutorial-link">Start Learning →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About AgriLearn India</h4>
+                <p>We are dedicated to providing free, high-quality agricultural education to farmers and enthusiasts across India. Our mission is to empower individuals with the knowledge and skills needed for sustainable and profitable farming.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a onclick="scrollToSection('home')">Home</a></li>
+                    <li><a onclick="scrollToSection('tutorials')">Tutorials</a></li>
+                    <li><a onclick="scrollToSection('regional')">Regional Content</a></li>
+                    <li><a onclick="scrollToSection('learning')">Continuous Learning</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Indian Resources</h4>
+                <ul>
+                    <li><a href="https://icar.gov.in/" target="_blank">ICAR</a></li>
+                    <li><a href="https://mkisan.gov.in/" target="_blank">mKisan Portal</a></li>
+                    <li><a href="https://www.manage.gov.in/" target="_blank">MANAGE</a></li>
+                    <li><a href="https://vikaspedia.in/agriculture" target="_blank">Vikaspedia (Agriculture)</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p>Email: contact@agrilearn-india.org</p>
+                <p>Phone: +91 11 2345 6789</p>
+                <p>Address: 123 Krishi Road, New Delhi, India</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AgriLearn India. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+
+    <!-- Video Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('videoModal')">&times;</span>
+            <h2>🎥 Video Tutorials (DD Kisan)</h2>
+            <p>Explore the official YouTube channel of DD Kisan for a vast library of video tutorials covering a wide range of agricultural topics.</p>
+            <ul>
+                <li>Introduction to Drip Irrigation</li>
+                <li>Soil Health and Composting Basics</li>
+                <li>Effective Pest Management Techniques</li>
+                <li>Guide to Modern Farming Machinery</li>
+            </ul>
+            <button class="card-button" onclick="window.open('https://www.youtube.com/user/DoordarshanKisan', '_blank')">Watch on DD Kisan</button>
+        </div>
+    </div>
+
+    <!-- Podcast Modal -->
+    <div id="podcastModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('podcastModal')">&times;</span>
+            <h2>🎙️ Podcasts & Audio Resources</h2>
+            <p>Listen to insightful discussions and audio guides from Vikaspedia's resource portal and All India Radio's farm programs.</p>
+            <ul>
+                <li>Vikaspedia: Audio Visual Resources</li>
+                <li>All India Radio: Farm & Home Broadcasts</li>
+                <li>Expert Interviews on Market Trends</li>
+            </ul>
+            <button class="card-button" onclick="window.open('https://vikaspedia.in/agriculture/agri-directory/audio-visual-resources', '_blank')">Browse Vikaspedia Audio</button>
+        </div>
+    </div>
+
+    <!-- Articles Modal -->
+    <div id="articlesModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('articlesModal')">&times;</span>
+            <h2>📚 Articles & Guides (ICAR)</h2>
+            <p>Access in-depth publications, guides, and e-books from the Indian Council of Agricultural Research (ICAR).</p>
+            <ul>
+                <li>The Complete Guide to Crop Rotation</li>
+                <li>Understanding Soil Test Results</li>
+                <li>ICAR Research Journals</li>
+            </ul>
+            <button class="card-button" onclick="window.open('https://icar.gov.in/publications', '_blank')">Browse ICAR Publications</button>
+        </div>
+    </div>
+
+    <!-- Certification Modal -->
+    <div id="certModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('certModal')">&times;</span>
+            <h2>🎓 Certification Programs (India)</h2>
+            <p>Enhance your credentials with recognized certification programs from Indian institutions (details coming soon).</p>
+            <ul>
+                <li>MANAGE Agri-Clinics & Agri-Business Centers</li>
+                <li>ICAR Skill Development Programs</li>
+                <li>State Agricultural University Certificates</li>
+            </ul>
+            <button class="card-button" disabled>Details Coming Soon</button>
+        </div>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div id="analyticsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('analyticsModal')">&times;</span>
+            <h2>📊 Market Data (Agmarknet)</h2>
+            <p>Make data-driven decisions with official government analytics. Access real-time market prices, arrivals, and trends from mandis across India.</p>
+            <button class="card-button" onclick="window.open('https://agmarknet.gov.in/', '_blank')">Go to Agmarknet</button>
+        </div>
+    </div>
+
+    <!-- Webinar Modal -->
+    <div id="webinarModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('webinarModal')">&times;</span>
+            <h2>🌐 Webinars & Workshops (KVKs)</h2>
+            <p>Join live sessions with industry experts. Check with your local Krishi Vigyan Kendra (KVK) for schedules.</p>
+            <ul>
+                <li>Find your local KVK for training schedules.</li>
+                <li>ICAR Institutes often host public webinars.</li>
+            </ul>
+            <button class="card-button" onclick="window.open('https://kvk.icar.gov.in/kvk_district_map.aspx', '_blank')">Find Your Local KVK</button>
+        </div>
+    </div>
+
+    <!-- App Modal -->
+    <div id="appModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('appModal')">&times;</span>
+            <h2>📱 Indian Farmer Mobile Apps</h2>
+            <p>Get all the knowledge of AgriLearn Hub on your mobile device. Download official apps from the Govt. of India App Portal.</p>
+            <ul>
+                <li><strong>Kisan Suvidha:</strong> All-in-one app for farmers.</li>
+                <li><strong>Pusa Krishi:</strong> New crop varieties from IARI.</li>
+                <li><strong>Meghdoot:</strong> Agro-Meteorological Advisories.</li>
+                <li><strong>mKisan:</strong> SMS Portal for advisories.</li>
+            </ul>
+            <button class="card-button" onclick="window.open('https://farmer.gov.in/mobile-app.aspx', '_blank')">Go to App Portal</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        function toggleMenu() {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('active');
+        }
+
+        // --- Smooth Scrolling ---
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+                // Close mobile menu if open
+                const navbar = document.getElementById('navbar');
+                if (navbar.classList.contains('active')) {
+                    navbar.classList.remove('active');
+                }
+            }
+        }
+
+        // --- Language Selector ---
+        function selectLanguage(language, buttonElement) {
+            // Hide all regional content
+            const allContent = document.querySelectorAll('.regional-content');
+            allContent.forEach(content => {
+                content.style.display = 'none';
+            });
+
+            // Deactivate all language buttons
+            const allButtons = document.querySelectorAll('.lang-btn');
+            allButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show the selected language content
+            const selectedContent = document.getElementById(language + '-content');
+            if (selectedContent) {
+                selectedContent.style.display = 'block';
+            } else if (language !== 'english' && language !== 'hindi' && language !== 'marathi') {
+                // Fallback to english if a removed language is somehow called
+                document.getElementById('english-content').style.display = 'block';
+                document.querySelector('.lang-btn.active').classList.remove('active');
+                document.querySelector('.lang-btn').classList.add('active'); // Add active to english
+            }
+
+            // Activate the clicked button
+            if (buttonElement) {
+                buttonElement.classList.add('active');
+            }
+        }
+
+        // --- Modal Handling ---
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'block';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Close modal if user clicks outside the modal content
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // --- Initial Language Setup ---
+        // On page load, ensure only English is visible and active by default
+        document.addEventListener('DOMContentLoaded', function() {
+            selectLanguage('english', document.querySelector('.lang-btn'));
+        });
+    </script>
+</body>
+</html>
+
+
